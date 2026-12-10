@@ -68,6 +68,9 @@ h2::after{content:"";display:block;width:56px;height:5px;background:var(--neon);
 .card{border:1px solid #2c3538;border-top:4px solid var(--neon);border-radius:10px;padding:26px 24px;background:#192023;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease;-webkit-tap-highlight-color:transparent}
 .card h3{font-size:1.25rem;color:#fff;margin-bottom:10px}
 .card p{color:#d5dcda}
+.card.destacada{grid-column:1/-1;background:#1f292d;border:1px solid var(--neon);border-top-width:4px}
+.card.destacada h3{font-size:1.6rem}
+.card.destacada p{max-width:62ch;font-size:1.1rem}
 .card:hover,.card.activa,.card:focus-visible{transform:translateY(-8px);background:#222c30;box-shadow:0 16px 30px rgba(0,0,0,.35),0 0 0 2px var(--neon)}
 .card:active{transform:translateY(-3px) scale(.99)}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover,.card.activa,.card:focus-visible,.card:active{transform:none}}
@@ -77,11 +80,14 @@ h2::after{content:"";display:block;width:56px;height:5px;background:var(--neon);
 .contacto dt{font-family:var(--titulo);font-weight:700;color:var(--verde);margin-bottom:2px}
 .contacto dd a{text-decoration:none;overflow-wrap:anywhere}
 .contacto dd a:hover{color:var(--verde);text-decoration:underline}
-.redes{display:flex;gap:12px;margin-top:30px}
-.redes a{width:46px;height:46px;border-radius:50%;background:var(--carbon);color:var(--neon);display:grid;place-items:center}
-.redes a:hover{background:var(--verde);color:#fff}
+.redes{display:flex;gap:12px;align-items:center}
+.redes a{width:52px;height:52px;border-radius:50%;background:var(--carbon);color:var(--neon);border:2px solid var(--neon);display:grid;place-items:center;transition:transform .2s ease,background-color .2s ease,color .2s ease}
+.redes a:hover{background:var(--neon);color:var(--carbon);transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.redes a{transition:none}.redes a:hover{transform:none}}
+.hero .seguir{display:flex;align-items:center;gap:14px;margin-top:22px;font-weight:600}
+.acciones-contacto{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:30px}
 .redes svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.contacto .btn{margin-top:30px;border-color:var(--carbon)}
+.contacto .btn{border-color:var(--carbon)}
 
 footer{background:var(--carbon);color:#e3e9e7;min-height:var(--pie);display:flex;align-items:center;border-top:3px solid var(--neon);font-size:1rem;text-align:center}
 footer .wrap{width:100%}
@@ -108,10 +114,20 @@ footer .wrap{width:100%}
  <div class="wrap">
   <div>
    <h1>Importación, exportación y <span>logística</span> con rumbo claro</h1>
-   <p>Te acompañamos en el movimiento de tu mercancía y en la mejora de tus procesos.</p>
+   <p>Te acompañamos en el movimiento de tu mercancía y en la agilización de tus importaciones y exportaciones.</p>
    <div class="acciones">
-    <a class="btn lleno" href="https://wa.me/523319879921?text=Hola%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n." target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    <a class="btn lleno" href="https://wa.me/523319879122?text=Hola%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n." target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
     <a class="btn borde" href="#servicios">Ver servicios</a>
+   </div>
+   <div class="seguir"><span>Síguenos</span>
+    <div class="redes">
+    <a href="https://www.instagram.com/urbanernomade/" target="_blank" rel="noopener" aria-label="Instagram de Urbaner Nomade" title="Instagram">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>
+    </a>
+    <a href="https://www.facebook.com/share/1ABFt2Nm6D/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook de Urbaner Nomade" title="Facebook">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+    </div>
    </div>
   </div>
   <img src="logo.png" alt="Logotipo de Urbaner Nomade S.A. de C.V.">
@@ -123,7 +139,7 @@ footer .wrap{width:100%}
  <div class="wrap">
   <h2>Nosotros</h2>
   <p>Urbaner Nomade S.A. de C.V. es una empresa dedicada a la importación y exportación, y a la asesoría en logística y procesos.</p>
-  <p>Nuestro objetivo es que cada operación sea ordenada, puntual y confiable, desde la planeación hasta la entrega.</p>
+  <p>Nuestro objetivo es que cada operación sea ordenada, ágil y confiable, desde la planeación hasta la entrega.</p>
  </div>
 </section>
 
@@ -131,6 +147,10 @@ footer .wrap{width:100%}
  <div class="wrap">
   <h2>Servicios</h2>
   <div class="cards">
+   <article class="card destacada" tabindex="0">
+    <h3>Agilización de importaciones</h3>
+    <p>Asesoramos a importadores para desahogar mercancía detenida en puerto, reduciendo tiempos y costos.</p>
+   </article>
    <article class="card" tabindex="0">
     <h3>Importación</h3>
     <p>Gestión de la compra y el ingreso de mercancía desde el extranjero, cuidando tiempos, trámites y costos.</p>
@@ -152,19 +172,21 @@ footer .wrap{width:100%}
   <h2>Contacto</h2>
   <p>Cuéntanos qué necesitas y te responderemos.</p>
   <dl>
-   <div><dt>WhatsApp</dt><dd><a href="https://wa.me/523319879921" target="_blank" rel="noopener">+52 33 1987 9921</a></dd></div>
+   <div><dt>WhatsApp</dt><dd><a href="https://wa.me/523319879122" target="_blank" rel="noopener">+52 33 1987 9122</a></dd></div>
    <div><dt>Correo</dt><dd><a href="mailto:urbanernomade@gmail.com">urbanernomade@gmail.com</a></dd></div>
    <div><dt>Dirección</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=CRT+Oriente+26-204+Ajijic+Chapala+Jalisco" target="_blank" rel="noopener">CRT Oriente 26-204,<br>Ajijic, Chapala, Jalisco</a></dd></div>
   </dl>
-  <div class="redes">
-   <a href="https://www.instagram.com/urbanernomade/" target="_blank" rel="noopener" aria-label="Instagram de Urbaner Nomade">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>
-   </a>
-   <a href="https://www.facebook.com/share/1ABFt2Nm6D/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook de Urbaner Nomade">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-   </a>
+  <div class="acciones-contacto">
+   <a class="btn lleno" href="https://wa.me/523319879122?text=Hola%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n." target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+   <div class="redes">
+    <a href="https://www.instagram.com/urbanernomade/" target="_blank" rel="noopener" aria-label="Instagram de Urbaner Nomade" title="Instagram">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>
+    </a>
+    <a href="https://www.facebook.com/share/1ABFt2Nm6D/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook de Urbaner Nomade" title="Facebook">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+   </div>
   </div>
-  <a class="btn lleno" href="https://wa.me/523319879921?text=Hola%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n." target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
  </div>
 </section>
 </main>
